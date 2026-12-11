@@ -56,6 +56,7 @@ type RunContext struct {
 	Cancelled           bool
 	ContextData         map[string]interface{}
 	nodeToolFullPath    string
+	RunnerName          string
 }
 
 func (rc *RunContext) AddMask(mask string) {
@@ -304,6 +305,7 @@ func (rc *RunContext) startJobContainer() common.Executor {
 		envList = append(envList, fmt.Sprintf("%s=%s", "RUNNER_OS", "Linux"))
 		envList = append(envList, fmt.Sprintf("%s=%s", "RUNNER_ARCH", container.RunnerArch(ctx)))
 		envList = append(envList, fmt.Sprintf("%s=%s", "RUNNER_TEMP", "/tmp"))
+		envList = append(envList, fmt.Sprintf("%s=%s", "RUNNER_NAME", rc.RunnerName))
 		envList = append(envList, fmt.Sprintf("%s=%s", "LANG", "C.UTF-8")) // Use same locale as GitHub Actions
 
 		ext := container.LinuxContainerEnvironmentExtensions{}
